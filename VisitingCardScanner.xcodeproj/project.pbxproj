@@ -6,14 +6,31 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		667957E22F692E9F00EE909A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 667957AE2F692D4C00EE909A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 667957B52F692D4C00EE909A;
+			remoteInfo = VisitingCardScanner;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		664A9B432F73EE0200814DFE /* info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = info.plist; sourceTree = "<group>"; };
 		667957B62F692D4C00EE909A /* VisitingCardScanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VisitingCardScanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		667957DE2F692E9F00EE909A /* VisitingCardScannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VisitingCardScannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		667957B82F692D4C00EE909A /* VisitingCardScanner */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = VisitingCardScanner;
+			sourceTree = "<group>";
+		};
+		667957DF2F692E9F00EE909A /* VisitingCardScannerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = VisitingCardScannerTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,13 +43,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		667957DB2F692E9F00EE909A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		667957AD2F692D4C00EE909A = {
 			isa = PBXGroup;
 			children = (
+				664A9B432F73EE0200814DFE /* info.plist */,
 				667957B82F692D4C00EE909A /* VisitingCardScanner */,
+				667957DF2F692E9F00EE909A /* VisitingCardScannerTests */,
 				667957B72F692D4C00EE909A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +67,7 @@
 			isa = PBXGroup;
 			children = (
 				667957B62F692D4C00EE909A /* VisitingCardScanner.app */,
+				667957DE2F692E9F00EE909A /* VisitingCardScannerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +97,29 @@
 			productReference = 667957B62F692D4C00EE909A /* VisitingCardScanner.app */;
 			productType = "com.apple.product-type.application";
 		};
+		667957DD2F692E9F00EE909A /* VisitingCardScannerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 667957E42F692E9F00EE909A /* Build configuration list for PBXNativeTarget "VisitingCardScannerTests" */;
+			buildPhases = (
+				667957DA2F692E9F00EE909A /* Sources */,
+				667957DB2F692E9F00EE909A /* Frameworks */,
+				667957DC2F692E9F00EE909A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				667957E32F692E9F00EE909A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				667957DF2F692E9F00EE909A /* VisitingCardScannerTests */,
+			);
+			name = VisitingCardScannerTests;
+			packageProductDependencies = (
+			);
+			productName = VisitingCardScannerTests;
+			productReference = 667957DE2F692E9F00EE909A /* VisitingCardScannerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +132,10 @@
 				TargetAttributes = {
 					667957B52F692D4C00EE909A = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					667957DD2F692E9F00EE909A = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 667957B52F692D4C00EE909A;
 					};
 				};
 			};
@@ -100,12 +154,20 @@
 			projectRoot = "";
 			targets = (
 				667957B52F692D4C00EE909A /* VisitingCardScanner */,
+				667957DD2F692E9F00EE909A /* VisitingCardScannerTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		667957B42F692D4C00EE909A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		667957DC2F692E9F00EE909A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +184,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		667957DA2F692E9F00EE909A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		667957E32F692E9F00EE909A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 667957B52F692D4C00EE909A /* VisitingCardScanner */;
+			targetProxy = 667957E22F692E9F00EE909A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		667957BF2F692D4D00EE909A /* Debug */ = {
@@ -256,11 +333,13 @@
 				DEVELOPMENT_TEAM = FN224GPV28;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Used to capture visiting card images for data extraction.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -288,11 +367,13 @@
 				DEVELOPMENT_TEAM = FN224GPV28;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Used to capture visiting card images for data extraction.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -307,6 +388,50 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		667957E52F692E9F00EE909A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FN224GPV28;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.razer6210.VisitingCardScannerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VisitingCardScanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VisitingCardScanner";
+			};
+			name = Debug;
+		};
+		667957E62F692E9F00EE909A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = FN224GPV28;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.razer6210.VisitingCardScannerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VisitingCardScanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VisitingCardScanner";
 			};
 			name = Release;
 		};
@@ -327,6 +452,15 @@
 			buildConfigurations = (
 				667957C22F692D4D00EE909A /* Debug */,
 				667957C32F692D4D00EE909A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		667957E42F692E9F00EE909A /* Build configuration list for PBXNativeTarget "VisitingCardScannerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				667957E52F692E9F00EE909A /* Debug */,
+				667957E62F692E9F00EE909A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
