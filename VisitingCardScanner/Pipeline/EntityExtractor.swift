@@ -136,35 +136,34 @@ final class EntityExtractor {
             "proprietor", "owner", "chairman", "md", "gm", "sales", "marketing",
             "pvt", "ltd", "inc", "llp", "private", "limited", "solutions",
             "services", "technologies", "enterprises", "group", "industries",
-            // Service description words -- prevent lines like
-            // "Income Tax, GST, Accounting" from being picked as a name
             "tax", "gst", "accounting", "filling", "filing", "financing", "income",
             "bank", "insurance", "audit", "finance", "investment", "legal",
-            "associates", "solution", "agency", "bureau", "centre", "center"
+            "associates", "solution", "agency", "bureau", "centre", "center",
+            // ADD THESE — design/branding words that are NOT person names
+            "design", "studio", "creative", "media", "digital", "brands", "brand"
         ]
 
-        for line in lines.prefix(6) {
+        for line in lines.prefix(8) {   // ← expand search window slightly
             let lower = line.lowercased()
 
-            // Skip if contains known non-name keywords
             let hasDisqualifier = designationKeywords.contains { lower.contains($0) }
             if hasDisqualifier { continue }
 
-            // Skip if line has digits (phones, IDs)
             if line.rangeOfCharacter(from: .decimalDigits) != nil { continue }
 
-            // Skip if too long (descriptions) or too short
             let wordCount = line.split(separator: " ").count
             if wordCount < 2 || wordCount > 5 { continue }
 
-            // Skip service-description punctuation
             if line.contains(",") || line.contains("&") || line.contains("/") { continue }
 
-            // Normalise: strip non-alpha before ALL CAPS test so hyphens don't fool it.
-            // "TAX-FIN SOLUTION" -> lettersOnly "TAXFIN SOLUTION" -> still all caps -> rejected.
-            // "Ayush Ram"        -> lettersOnly "Ayush Ram"        -> not all caps  -> accepted.
             let lettersOnly = line.filter { $0.isLetter || $0.isWhitespace }
-            if lettersOnly == lettersOnly.uppercased() && wordCount > 1 { continue }
+
+            // FIX: Don't reject ALL CAPS lines that look like person names.
+            // A person name in ALL CAPS: every word is 2–12 letters, no numbers.
+            // A company/description in ALL CAPS: often contains a disqualifier (already caught above).
+            // So here, we ALLOW all-caps IF it passes all other checks.
+            // Only reject all-caps lines with MORE than 4 words (unlikely to be a name).
+            if lettersOnly == lettersOnly.uppercased() && wordCount > 4 { continue }
 
             return line
         }
@@ -180,10 +179,12 @@ final class EntityExtractor {
             "trading", "imports", "exports", "consultancy", "agency",
             "associates", "partners", "ventures", "systems", "global", "india",
             "fin", "tax", "finance", "capital", "realty", "media", "studio",
-            "works", "labs", "brothers", "infra", "builders"
+            "works", "labs", "brothers", "infra", "builders",
+            // ADD THESE — design industry terms
+            "design", "creative", "digital", "branding", "studio", "architects",
+            "interior", "decor", "visual", "graphics", "advertising"
         ]
 
-        // Lines that describe services -- not company names
         let serviceDescriptionKeywords: [String] = [
             "accounting", "filling", "filing", "financing", "income tax",
             "gst", "audit", "registration", "bank of", "central bank",
@@ -203,42 +204,50 @@ final class EntityExtractor {
 
             let lower = line.lowercased()
 
-            // Hard disqualify: service description lines
             if serviceDescriptionKeywords.contains(where: { lower.contains($0) }) { continue }
-
-            // Hard disqualify: comma or ampersand (service listings like "Tax, GST, Accounting")
-            if line.contains(",") || line.contains("&") { continue }
-
-            // Hard disqualify: contains digits
+            if line.contains(",") { continue }           // keep "&" — some company names use it
             if line.rangeOfCharacter(from: .decimalDigits) != nil { continue }
 
-            // Hard disqualify: address indicators
             let addressWords = ["road", "street", "nagar", "floor", "lane",
                                 "sector", "plot", "near", "opp", "phase", "block", "marg"]
             if addressWords.contains(where: { lower.contains($0) }) { continue }
 
             var score = 0
 
-            // Normalise letters-only before ALL CAPS test -- correctly scores "TAX-FIN SOLUTION"
             let lettersOnly = line.filter { $0.isLetter || $0.isWhitespace }
             if lettersOnly == lettersOnly.uppercased() { score += 3 }
 
-            // Contains a business keyword
             if businessKeywords.contains(where: { lower.contains($0) }) { score += 3 }
 
-            // Reasonable word count for a company name (1-6 words)
             let wordCount = line.split(separator: " ").count
             if wordCount >= 1 && wordCount <= 6 { score += 1 }
 
-            // Prefer concise lines
             if line.count <= 40 { score += 1 }
+
+            // FIX: Penalise standalone generic taglines like "design services"
+            // that have NO unique brand word (i.e., every word is a generic keyword).
+            let words = lower.split(separator: " ").map(String.init)
+            let allWordsAreGeneric = words.allSatisfy { businessKeywords.contains($0) }
+            if allWordsAreGeneric { score -= 4 }
+
+            // BONUS: Reward lines that appear to be a brand name (unique/invented word,
+            // not found in any keyword list). Heuristic: word count 1-3 AND passes
+            // the all-caps or mixed-case check.
+            if wordCount <= 3 && !allWordsAreGeneric { score += 2 }
 
             if score >= 2 {
                 candidates.append(Candidate(line: line, score: score))
             }
         }
 
-        return candidates.sorted { $0.score > $1.score }.first?.line
+        // FIX: Among top candidates, prefer the LONGER name when scores are close
+        // (e.g. "arcopano design services" beats "arcopano" or "design services")
+        let sorted = candidates.sorted {
+            if $0.score != $1.score { return $0.score > $1.score }
+            return $0.line.count > $1.line.count   // tie-break: longer = more complete
+        }
+
+        return sorted.first?.line
     }
 
     // MARK: - Address (heuristic: multiline block, contains city/pin/state keywords)
