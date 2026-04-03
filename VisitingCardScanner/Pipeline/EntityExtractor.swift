@@ -140,7 +140,13 @@ final class EntityExtractor {
             "bank", "insurance", "audit", "finance", "investment", "legal",
             "associates", "solution", "agency", "bureau", "centre", "center",
             // ADD THESE — design/branding words that are NOT person names
-            "design", "studio", "creative", "media", "digital", "brands", "brand"
+            "design", "studio", "creative", "media", "digital", "brands", "brand",
+            // ADD: Beauty, wellness & hospitality brand words
+            "spa", "salon", "beauty", "wellness", "massage", "clinic", "hospital",
+            "hotel", "resort", "restaurant", "café", "cafe", "kitchen", "foods",
+            "queen", "king", "royal", "pearl", "lotus", "rose", "bloom",   // ← common brand words
+            "home", "house", "hub", "zone", "lounge", "studio", "academy",
+            "health", "care", "cure", "therapy", "therapist", "healing"
         ]
 
         for line in lines.prefix(8) {   // ← expand search window slightly
@@ -182,7 +188,13 @@ final class EntityExtractor {
             "works", "labs", "brothers", "infra", "builders",
             // ADD THESE — design industry terms
             "design", "creative", "digital", "branding", "studio", "architects",
-            "interior", "decor", "visual", "graphics", "advertising"
+            "interior", "decor", "visual", "graphics", "advertising",
+            // ADD: Beauty, wellness & hospitality
+            "spa", "salon", "beauty", "wellness", "massage", "clinic", "hospital",
+            "hotel", "resort", "restaurant", "cafe", "café", "kitchen", "foods",
+            "queen", "king", "royal", "pearl", "home", "house", "hub", "zone",
+            "lounge", "academy", "health", "care", "therapy", "healing", "gurgaon",
+            "services"
         ]
 
         let serviceDescriptionKeywords: [String] = [
@@ -205,7 +217,8 @@ final class EntityExtractor {
             let lower = line.lowercased()
 
             if serviceDescriptionKeywords.contains(where: { lower.contains($0) }) { continue }
-            if line.contains(",") { continue }           // keep "&" — some company names use it
+            // Hard disqualify: comma or ampersand (service listings like "Tax, GST, Accounting")
+            if line.contains(",") || line.contains("&") { continue }
             if line.rangeOfCharacter(from: .decimalDigits) != nil { continue }
 
             let addressWords = ["road", "street", "nagar", "floor", "lane",
